@@ -401,8 +401,8 @@ app.put('/api/settings', authMiddleware, async (req, res) => {
 // Helper function to send WhatsApp via Fonnte API
 async function sendWhatsAppNotification(orderId, queueNumber, customerName, phone, orderType, notes, total, items) {
     try {
-        const tokenSetting = queryOne("SELECT value FROM settings WHERE key = 'fonnte_token'");
-        const adminWaSetting = queryOne("SELECT value FROM settings WHERE key = 'admin_wa'");
+        const tokenSetting = await queryOne("SELECT value FROM settings WHERE `key` = 'fonnte_token'");
+        const adminWaSetting = await queryOne("SELECT value FROM settings WHERE `key` = 'admin_wa'");
         
         const fonnteToken = tokenSetting ? tokenSetting.value : '';
         const adminWa = adminWaSetting ? adminWaSetting.value : '6285198042502';
