@@ -40,8 +40,8 @@ async function getPool() {
     // Test connection
     try {
         const conn = await pool.getConnection();
-        console.log('✅ Connected to MySQL database:', process.env.DB_NAME || 'pizza_azura');
-        console.log('   Host:', process.env.DB_HOST || 'localhost');
+        console.log('✅ Connected to MySQL database:', config.database);
+        console.log('   Host:', config.host);
         conn.release();
     } catch (err) {
         console.error('❌ MySQL connection failed:', err.message);
