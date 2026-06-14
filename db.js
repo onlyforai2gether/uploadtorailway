@@ -14,17 +14,28 @@ let pool = null;
 async function getPool() {
     if (pool) return pool;
 
-    pool = mysql.createPool({
-        host: process.env.DB_HOST || 'localhost',
-        port: process.env.DB_PORT || 3306,
-        user: process.env.DB_USER || 'root',
-        password: process.env.DB_PASSWORD || '',
-        database: process.env.DB_NAME || 'pizza_azura',
+    // Force production config for Railway
+    const config = {
+        host: process.env.DB_HOST || '101.50.1.123',
+        port: parseInt(process.env.DB_PORT || '3306'),
+        user: process.env.DB_USER || 'pizzaazu_ra',
+        password: process.env.DB_PASSWORD || 'pizza_azura',
+        database: process.env.DB_NAME || 'pizzaazu_ra',
         waitForConnections: true,
         connectionLimit: 10,
         queueLimit: 0,
         charset: 'utf8mb4'
+    };
+
+    console.log('🔍 MySQL Config:', {
+        host: config.host,
+        port: config.port,
+        user: config.user,
+        database: config.database,
+        env: process.env.NODE_ENV || 'development'
     });
+
+    pool = mysql.createPool(config);
 
     // Test connection
     try {
