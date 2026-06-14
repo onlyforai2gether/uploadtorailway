@@ -1,0 +1,80 @@
+# ============================================
+# RAILWAY DEPLOYMENT - HANYA NODE.JS FILES
+# ============================================
+
+# Node.js
+node_modules/
+npm-debug.log
+yarn-error.log
+.env
+
+# ============================================
+# EXCLUDE CODEIGNITER & PHP FILES
+# (Ini untuk shared hosting, bukan Railway)
+# ============================================
+application/
+system/
+index.php
+composer.json
+composer.lock
+vendor/
+
+# HTML Frontend (untuk shared hosting)
+index.html
+admin.html
+*.html
+
+# Assets Frontend (untuk shared hosting)
+assets/
+css/
+js/
+pizza2/
+readme/
+captures/
+
+# Apache config (untuk shared hosting)
+.htaccess
+.editorconfig
+
+# Database files
+*.sql
+*.db
+*.sqlite
+*.sqlite3
+pizza_azura.db
+
+# Python & misc
+*.py
+*.mjs
+*.txt
+*.rst
+*.md
+!README_RAILWAY.md
+!.gitignore
+
+# Temporary & test files
+temp_*.php
+server.js.bak
+db.js.bak
+capture.mjs
+PRD.md
+SETUP_GUIDE.md
+license.txt
+readme.rst
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# IDE
+.vscode/
+.idea/
+*.sublime-*
+
+# Uploads (create empty folder for Railway)
+public/images/uploads/*
+!public/images/uploads/.gitkeep
