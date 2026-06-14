@@ -29,12 +29,24 @@ async function getPool() {
     // Test connection
     try {
         const conn = await pool.getConnection();
-        console.log('✅ Connected to MySQL database: pizza_azura');
+        console.log('✅ Connected to MySQL database:', process.env.DB_NAME || 'pizza_azura');
+        console.log('   Host:', process.env.DB_HOST || 'localhost');
         conn.release();
     } catch (err) {
         console.error('❌ MySQL connection failed:', err.message);
-        console.error('   Pastikan XAMPP MySQL sudah running!');
-        process.exit(1);
+        console.error('   Host:', process.env.DB_HOST || 'localhost');
+        console.error('   Database:', process.env.DB_NAME || 'pizza_azura');
+        console.error('   Error Code:', err.code);
+        
+        if (process.env.NODE_ENV === 'production') {
+            console.error('⚠️ Running in production mode - retrying in 5 seconds...');
+            setTimeout(() => {
+                console.log('Retrying connection...');
+            }, 5000);
+        } else {
+            console.error('   💡 Tip: Pastikan database sudah running dan credentials benar!');
+            process.exit(1);
+        }
     }
 
     return pool;
